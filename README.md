@@ -32,7 +32,7 @@ npm start
 如果已经在本地生成过完整离线版，也可用浏览器打开 `local/奶蛙乐园.html`。该文件仅供自己使用。
 
 ## 手机版
-
+在线预览：https://laveysanghviir599-sys.github.io/MilkyFrog-World/
 仓库已配置可安装的 PWA 与 Android 打包流程。推送 `main` 后，[Deploy phone web (PWA)](https://github.com/laveysanghviir599-sys/MilkyFrog-World/actions/workflows/pages.yml) 会把公开构建发布到 `https://laveysanghviir599-sys.github.io/MilkyFrog-World/`。在手机浏览器打开后：
 
 - **iPhone / iPad Safari**：分享 → 添加到主屏幕。
