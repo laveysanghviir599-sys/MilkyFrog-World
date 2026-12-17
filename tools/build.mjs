@@ -1,7 +1,8 @@
 // Fail closed. No glob copying the web root or any local pack.
 import {readFile,writeFile,mkdir,readdir} from 'node:fs/promises'
 import {join} from 'node:path'
-export const publicFiles=['index.html','style.css','ui.js','world.js','app.js','actor.js','motion.js','skin.js','puppet.js','limbs.js','atmosphere.js','games.js','sound.js','chat.js','art/icons.webp','art/room.webp','art/pond.webp','art/lakephone.webp','art/roomphone.webp']
+import {publicFiles} from './public-files.mjs'
+export {publicFiles}
 await mkdir('dist/art',{recursive:true})
 for(const file of await readdir('dist',{recursive:true,withFileTypes:true})){
  const p=join(file.parentPath,file.name).replaceAll('\\','/').slice(5)

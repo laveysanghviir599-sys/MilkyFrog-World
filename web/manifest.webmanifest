@@ -1,0 +1,36 @@
+{
+  "id": "./",
+  "name": "MilkyFrog World · 奶蛙乐园",
+  "short_name": "奶蛙乐园",
+  "description": "一座会回应触摸的湖畔小世界。导入自己有使用权角色形象，投喂、抚摸、小游戏和本地记忆都留在手机上。",
+  "lang": "zh-CN",
+  "dir": "ltr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "display_override": ["standalone", "fullscreen", "minimal-ui"],
+  "orientation": "any",
+  "background_color": "#addc94",
+  "theme_color": "#85c97a",
+  "categories": ["games", "entertainment"],
+  "icons": [
+    {
+      "src": "./art/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./art/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./art/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

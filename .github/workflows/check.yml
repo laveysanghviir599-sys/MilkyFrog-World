@@ -15,5 +15,6 @@ jobs:
       - name: Verify distribution boundary
         run: |
           test ! -e dist/private
-          test "$(find dist -type f | wc -l)" -eq 19
+          test "$(find dist -type f | wc -l)" -eq 26
+          test -f dist/manifest.webmanifest && test -f dist/sw.js
           if git ls-files | grep -Ei '(^|/)(private|local|test-results)/|\.(mfw|jpg|mp4|mp3|wav)$'; then exit 1; fi

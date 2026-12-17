@@ -1,0 +1,2 @@
+// Single source of truth for the public static shell.
+export const publicFiles=['index.html','style.css','privacy.html','ui.js','world.js','app.js','actor.js','motion.js','skin.js','puppet.js','limbs.js','atmosphere.js','games.js','sound.js','chat.js','manifest.webmanifest','sw.js','art/icons.webp','art/room.webp','art/pond.webp','art/lakephone.webp','art/roomphone.webp','art/icon-192.png','art/icon-512.png','art/icon-maskable-512.png','art/apple-touch-icon.png']

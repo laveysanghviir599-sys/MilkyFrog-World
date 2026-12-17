@@ -20,16 +20,41 @@ export const actions=[['feed','投喂',0],['pat','摸摸',1],['chat','聊天',3]
 export const dock=actions.map(([key,name,i])=>`<button data-go="${key}">${art(i)}<span>${name}</span></button>`).join('')
 export const stamp=t=>new Date(t).toLocaleString('zh-CN',{month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit',hour12:false})
 export const button=(key,name,type='primary')=>`<button class="${type}" data-go="${key}">${name}</button>`
-export function download(url,name){
+function blobFromDataURL(url){
+ const comma=url.indexOf(',')
+ const head=url.slice(5,comma),mime=head.split(';')[0]||'application/octet-stream'
+ if(!head.includes(';base64'))return new Blob([decodeURIComponent(url.slice(comma+1))],{type:mime})
+ const bin=atob(url.slice(comma+1)),bytes=new Uint8Array(bin.length)
+ for(let i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i)
+ return new Blob([bytes],{type:mime})
+}
+// Phones without a download folder get the system share sheet instead.
+function deliver(url,name,blob){
+ if(blob&&matchMedia('(pointer: coarse)').matches&&navigator.canShare&&typeof File==='function'){
+  try{
+   const file=new File([blob],name,{type:blob.type||'application/octet-stream'})
+   if(navigator.canShare({files:[file]})){
+    navigator.share({files:[file],title:name}).catch(()=>{})
+    return
+   }
+  }catch{}
+ }
  const a=document.createElement('a')
  a.href=url
  a.download=name
+ a.rel='noopener'
+ document.body.append(a)
  a.click()
+ a.remove()
+}
+export function download(url,name){
+ deliver(url,name,url.startsWith('data:')?blobFromDataURL(url):null)
 }
 export function saveJSON(s){
- const url=URL.createObjectURL(new Blob([JSON.stringify(s)],{type:'application/json'}))
- download(url,'MilkyFrog-'+Date.now()+'.json')
- setTimeout(()=>URL.revokeObjectURL(url),5000)
+ const blob=new Blob([JSON.stringify(s)],{type:'application/json'})
+ const url=URL.createObjectURL(blob)
+ deliver(url,'MilkyFrog-'+Date.now()+'.json',blob)
+ setTimeout(()=>URL.revokeObjectURL(url),10000)
 }
 let timeout
 export function toast(text){

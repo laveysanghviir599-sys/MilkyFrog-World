@@ -31,8 +31,8 @@
 - `node tests/poses.mjs` 生成常用姿势对照图。可指定动作和采样数量，例如 `node tests/poses.mjs milk 10` 或 `node tests/poses.mjs wander 15`，结果保存在 test-results。
 - `node tools/reel.mjs` 还需要 FFmpeg。它用游戏的姿势和绘制函数生成一段有配乐的本地演示片，写到 local 下。已有同名文件时停止。预览片按固定顺序展示动作，实际游戏由输入和自主行为驱动。
 
-## 公开构建
+## 公开构建与手机版
 
-`tools/build.mjs` 按固定清单复制到 dist。遇到未知的目标文件、符号链接或大段内联媒体就停止。公开入口直接进入本地选择器。只把 dist 作为静态目录，并为 .js/.webp 设置正确的内容类型。CI 只执行校验与构建。GitHub 仓库只托管源码、文档和可分发的场景与图标，没有配置站点或自动部署。
+`tools/build.mjs` 按固定清单复制 26 个文件到 dist：公开入口、脚本、样式、PWA 清单、离线 Service Worker、隐私说明、场景与图标。遇到未知的目标文件、符号链接或大段内联媒体就停止。公开入口直接进入本地选择器，并在首次导入后把角色形象保存在本机 IndexedDB，设置中可更换。只把 dist 作为静态目录，并为 .js/.webp/.webmanifest 设置正确的内容类型。`check.yml` 执行校验与测试，`pages.yml` 把 dist 部署到 GitHub Pages，`mobile-android.yml` 用 Capacitor 构建 Android 包。手机发布细节见 [手机版发布手册](mobile.md)。
 
 不要将 web 目录整体部署。不要使用 git add -f 加入被忽略内容。提交前查看 git diff --cached --stat 和 git ls-files。开发辅助截图、原版视频、原图、角色包、离线 HTML、用户导出的 JSON 与私有角色照片均不应入库。

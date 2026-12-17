@@ -15,6 +15,7 @@ const setup='<script>{const data='+data+';window.mfwArt=data.art;window.mfwPack=
 const css=txt('style.css').replace('art/icons.webp',art.icons)
 const result=txt('index.html')
  .replace(/<link rel="preload".*>/,'')
+ .replace(/<link rel="(?:manifest|icon|apple-touch-icon)"[^>]*>/g,'')
  .replace('<link rel="stylesheet" href="./style.css">',()=>'<style>'+css+'</style>')
  .replace('src="./art/pond.webp"','')
  .replace('<script type="module" src="./app.js"></script>',()=>setup+'<script type="module" src="'+bundle('app.js')+'"></script>')

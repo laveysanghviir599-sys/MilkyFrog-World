@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#85c97a">
+<title>隐私说明 · MilkyFrog World</title>
+<style>
+  :root{color-scheme:light;--ink:#37452f;--paper:#fff9e9;--leaf:#5fae63}
+  *{box-sizing:border-box}
+  body{margin:0;padding:32px 16px 64px;background:linear-gradient(#b9e6a0,#74b873);font:16px/1.75 system-ui,"Microsoft YaHei",sans-serif;color:var(--ink)}
+  main{max-width:720px;margin:0 auto;padding:32px;background:var(--paper);border:4px solid #fff;border-radius:28px;box-shadow:0 5px 0 #e8bc81,0 12px 40px #4b301d55}
+  h1{margin:0 0 4px;font-size:28px}
+  h2{margin:28px 0 8px;font-size:18px;color:#3d7a45}
+  p,li{margin:6px 0}
+  a{color:#2f7a49}
+  small{color:#7c876f}
+  hr{border:0;border-top:2px dashed #ead9b8;margin:28px 0}
+</style>
+</head>
+<body>
+<main>
+  <h1>MilkyFrog World · 奶蛙乐园 隐私说明</h1>
+  <small>生效日期：2026-12-17</small>
+
+  <p>奶蛙乐园是一款在本机运行的陪伴小游戏。我们尽量少碰你的设备，也完全不运营接收你数据的服务器。</p>
+
+  <h2>我们不收集什么</h2>
+  <ul>
+    <li>没有账号、广告、分析统计或崩溃上报 SDK。</li>
+    <li>不上传聊天、日记、角色形象、照片或任何游戏进度。</li>
+    <li>不使用麦克风、摄像头、定位、通讯录或设备标识符。</li>
+    <li>应用内没有连接外部模型、付费接口或第三方服务器的功能。</li>
+  </ul>
+
+  <h2>保存在本机的内容</h2>
+  <ul>
+    <li><b>游戏进度与对话</b>：保存在浏览器本地存储 <code>milkyfrog.world.1</code>。</li>
+    <li><b>导入的角色形象</b>：保存在本机 IndexedDB <code>milkyfrog.packs</code>，方便下次打开继续使用。文件只在本机读取。</li>
+    <li><b>离线界面</b>：保存在浏览器 Cache Storage，用于断网时打开游戏。</li>
+  </ul>
+  <p>以上内容都只存在你的设备上。卸载应用、清除浏览器站点数据或在设置里更换角色形象后，对应内容会被删除。导出的存档 JSON 和明信片由你自己保管和分享。</p>
+
+  <h2>导出与系统分享</h2>
+  <p>只有你主动点击导出存档或保存明信片时，游戏才会调用系统的下载或分享面板把文件交给你。分享给谁、发到哪里由系统和你的操作决定，游戏不会另行上传。</p>
+
+  <h2>联网说明</h2>
+  <p>通过网页安装（PWA）时，第一次打开需要从托管站点加载界面文件，之后可离线使用。Android 包装使用本地页面资源，不主动访问外部服务器。Android 系统可能要求声明网络权限以便 WebView 加载本地页面，这不代表应用会发送你的数据。</p>
+
+  <h2>儿童隐私</h2>
+  <p>游戏不收集任何人的个人信息，包括儿童。请由监护人协助导入图片并保管导出的存档。</p>
+
+  <h2>第三方素材</h2>
+  <p>公开版本不包含角色形象、原声或影片。请只导入你有权使用的素材；相关素材的权利归原权利人所有。</p>
+
+  <h2>联系我们</h2>
+  <p>如对本说明有疑问，可在 <a href="https://github.com/laveysanghviir599-sys/MilkyFrog-World/issues">GitHub Issues</a> 留言。</p>
+
+  <hr>
+  <h2>English summary</h2>
+  <p>MilkyFrog World is a local-first companion game. We do not collect, transmit, or sell personal data. Game progress is stored in the browser's localStorage, imported character images in IndexedDB, and the offline shell in Cache Storage — all on your device only. Files are uploaded nowhere. The system download/share sheet is used only when you explicitly export a save or a postcard. No account, ads, analytics, camera, microphone, location, or third-party AI service is used.</p>
+</main>
+</body>
+</html>

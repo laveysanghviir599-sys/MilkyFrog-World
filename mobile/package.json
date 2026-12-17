@@ -1,0 +1,23 @@
+{
+  "name": "milkyfrog-mobile",
+  "version": "0.2.1",
+  "private": true,
+  "description": "Capacitor Android wrapper for MilkyFrog World. The game itself stays dependency-free.",
+  "type": "module",
+  "scripts": {
+    "sync:web": "node ../tools/mobile.mjs",
+    "add:android": "npx cap add android",
+    "sync": "npx cap sync android",
+    "configure": "node scripts/configure-android.mjs",
+    "build:debug": "cd android && ./gradlew assembleDebug",
+    "build:release": "cd android && ./gradlew bundleRelease"
+  },
+  "dependencies": {
+    "@capacitor/android": "^7.0.0",
+    "@capacitor/core": "^7.0.0"
+  },
+  "devDependencies": {
+    "@capacitor/assets": "^3.0.5",
+    "@capacitor/cli": "^7.0.0"
+  }
+}

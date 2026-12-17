@@ -1,0 +1,14 @@
+{
+  "appId": "com.milkyfrog.world",
+  "appName": "奶蛙乐园",
+  "webDir": "www",
+  "server": {
+    "androidScheme": "https"
+  },
+  "android": {
+    "allowMixedContent": false
+  },
+  "ios": {
+    "contentInset": "always"
+  }
+}

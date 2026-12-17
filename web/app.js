@@ -7,10 +7,33 @@ import {fishing,rain} from './games.js'
 import {$,art,svg,esc,dock,spot,quick,button,stamp,toast,download,saveJSON} from './ui.js'
 
 const storeKey='milkyfrog.world.1'
+const packKey='milkyfrog.packs'
 const now=()=>Date.now()
 const dialog=$('#panel'), inside=$('#inside')
 let state=fresh(now()), actor, sound, pack, dirty=false, broken=false
 let cleanup, idleAt, restoreSpeech, napTimer, lastPoke=0, combo=0
+let packLocal=false, panelPushed=false, poppingPanel=false
+function packRequest(mode,action){
+ return new Promise((resolve,reject)=>{
+  if(!window.indexedDB)return reject()
+  const open=indexedDB.open(packKey,1)
+  open.onupgradeneeded=()=>open.result.createObjectStore('pack')
+  open.onerror=()=>reject(open.error)
+  open.onsuccess=()=>{
+   const db=open.result
+   try{
+    const tx=db.transaction('pack',mode)
+    const req=action(tx.objectStore('pack'))
+    tx.oncomplete=()=>{db.close();resolve(req.result)}
+    tx.onerror=()=>{db.close();reject(tx.error)}
+    tx.onabort=()=>{db.close();reject(tx.error)}
+   }catch(e){db.close();reject(e)}
+  }
+ })
+}
+const loadStoredPack=()=>packRequest('readonly',s=>s.get('character'))
+const saveStoredPack=data=>packRequest('readwrite',s=>s.put(data,'character'))
+const forgetStoredPack=()=>packRequest('readwrite',s=>s.delete('character'))
 const today=()=>new Date().toLocaleTimeString('zh-CN',{hour:'2-digit',minute:'2-digit',hour12:false})
 const locationName=()=>state.room?'蘑菇小屋':'晴光湖畔'
 const reduced=()=>state.still||matchMedia('(prefers-reduced-motion: reduce)').matches
@@ -138,13 +161,19 @@ function resetContent(){
  inside.querySelector('video')?.pause()
  inside.replaceChildren()
 }
-function close(){if(dialog.open) dialog.close();resetContent();nextIdle()}
+function close(fromHistory=false){
+ if(dialog.open) dialog.close()
+ resetContent()
+ if(!fromHistory&&panelPushed){panelPushed=false;poppingPanel=true;history.back()}
+ nextIdle()
+}
 function panel(label,html,style=''){
  resetContent()
  $('#heading').textContent=label
  inside.innerHTML=html
  dialog.className=style
  if(!dialog.open)dialog.showModal()
+ if(!panelPushed){history.pushState({mfw:'panel'},'');panelPushed=true}
  inside.scrollTop=0
 }
 function menu(label,options){
@@ -205,7 +234,8 @@ function settings(){
  <label class="spread">音量<input type="range" aria-label="音量" value="${state.volume}" min="0" max="100"></label><hr>
  <p class="small">存档和对话仅保存在当前浏览器。更换设备前，请导出存档自行保管。</p>
  <div class="row">${button('export','导出存档','sub')}${button('import','导入存档','sub')}</div>
- ${button('clearChat','清空聊天与称呼喜好','sub')}<small>MilkyFrog World · 奶蛙乐园 v0.2.0</small></div>`)
+ ${packLocal?button('changeChar','更换角色形象','sub'):''}
+ ${button('clearChat','清空聊天与称呼喜好','sub')}<small>MilkyFrog World · 奶蛙乐园 v0.2.1</small></div>`)
  inside.querySelectorAll('input').forEach(el=>el.oninput=()=>{
    if(el.name)state[el.name]=el.checked
    else state.volume=Number(el.value)
@@ -237,10 +267,16 @@ function go(key){
  case 'export':saveJSON(state);break
  case 'import':$('#import').click();break
  case 'clearChat':
-   if(confirm('清除聊天记录和记住的称呼、喜好？陪伴日记和成长会保留。')){
-     state.chat=[];state.name=state.like='';save();close();say('好，从今天重新认识吧。')
-   }
-   break
+  if(confirm('清除聊天记录和记住的称呼、喜好？陪伴日记和成长会保留。')){
+   state.chat=[];state.name=state.like='';save();close();say('好，从今天重新认识吧。')
+  }
+  break
+ case 'changeChar':
+  if(confirm('更换角色形象？已导入的形象会从这台设备移除，陪伴进度保留。')){
+   forgetStoredPack().catch(()=>{})
+   close();location.reload()
+  }
+  break
  case 'profile':profile();break
  case 'place':menu('选择去处',[['stay',8,locationName(),'正在这里 · 当地时间 '+today()],['move',state.room?12:5,state.room?'晴光湖畔':'蘑菇小屋',state.room?'吹风、钓鱼、找幸运草':'休息或看一场小电影']]);break
  case 'stay':close();break
@@ -420,8 +456,12 @@ function controls(){
    }catch{alert('无法读取这个存档，原进度已保留。')}
  }
  document.addEventListener('visibilitychange',()=>{
-   if(document.hidden){release();tick(state,now());save();sound.stop()}
-   else{tick(state,now());sync();nextIdle()}
+  if(document.hidden){release();tick(state,now());save();sound.stop()}
+  else{tick(state,now());sync();nextIdle()}
+ })
+ window.addEventListener('popstate',()=>{
+  if(poppingPanel){poppingPanel=false;return}
+  if(panelPushed&&dialog.open){panelPushed=false;close(true)}
  })
  window.addEventListener('pagehide',save)
 }
@@ -471,19 +511,39 @@ function readCostume(file){
 }
 function importer(message){
  $('#loading').innerHTML='<b>MilkyFrog World · 奶蛙乐园</b><br>'+esc(message)+'<label class="primary">选择角色包或透明全身图<input type="file" accept=".mfw,.png,.webp"></label><small style="color:white">文件只在这台设备上读取</small>'
- $('#loading input').onchange=async e=>{
+  $('#loading input').onchange=async e=>{
    const file=e.target.files[0]
    if(!file)return
-   try{if(file.size>25000000)throw Error();await enter(/\.(png|webp)$/i.test(file.name)?await readCostume(file):JSON.parse(await file.text()))}
+   e.target.value=''
+   try{
+    if(file.size>25000000)throw Error()
+    const data=/\.(png|webp)$/i.test(file.name)?await readCostume(file):JSON.parse(await file.text())
+    await enter(data)
+    packLocal=true
+    saveStoredPack(data).catch(()=>{})
+   }
    catch{importer('请检查 .mfw、PNG 或 WebP 文件。')}
- }
+  }
 }
+async function storedPack(){
+ try{return await loadStoredPack()}catch{return null}
+}
+if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol)&&!window.Capacitor)
+ navigator.serviceWorker.register('./sw.js').catch(()=>{})
 try{
  if(window.mfwPack)await enter(window.mfwPack)
- else if(document.body.hasAttribute('data-public')) importer('自带素材 · .mfw / PNG / WebP')
+ else if(document.body.hasAttribute('data-public')){
+   const saved=await storedPack()
+   if(saved){packLocal=true;await enter(saved)}
+   else importer('自带素材 · .mfw / PNG / WebP')
+ }
  else{
    const response=await fetch('./private/frog.mfw')
    if(response.ok)await enter(await response.json())
-   else importer('导入你有权使用的形象，开始陪伴')
+   else{
+     const saved=await storedPack()
+     if(saved){packLocal=true;await enter(saved)}
+     else importer('导入你有权使用的形象，开始陪伴')
+   }
  }
 }catch(e){console.error(e);importer('角色包加载失败，请选择本地文件。')}

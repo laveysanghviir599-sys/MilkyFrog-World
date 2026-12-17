@@ -4,6 +4,7 @@
 *.zip
 *.html
 !/web/index.html
+!/web/privacy.html
 MilkyFrog-*.json
 *.mp4
 *.jpg
@@ -17,6 +18,14 @@ MilkyFrog-*.json
 !/web/art/icons.webp
 !/web/art/lakephone.webp
 !/web/art/roomphone.webp
+!/web/art/icon-192.png
+!/web/art/icon-512.png
+!/web/art/icon-maskable-512.png
+!/web/art/apple-touch-icon.png
+!/mobile/assets/icon.png
+!/mobile/assets/icon-only.png
+!/mobile/assets/splash.png
+!/mobile/assets/splash-dark.png
 /dist/
 /local/
 /node_modules/
