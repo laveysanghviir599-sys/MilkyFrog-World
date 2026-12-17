@@ -1,0 +1,26 @@
+# All third-party inputs, local bundles, and development artifacts are private
+/web/private/
+*.mfw
+*.zip
+*.html
+!/web/index.html
+MilkyFrog-*.json
+*.mp4
+*.jpg
+*.wav
+*.mp3
+*.png
+*.webm
+*.webp
+!/web/art/pond.webp
+!/web/art/room.webp
+!/web/art/icons.webp
+!/web/art/lakephone.webp
+!/web/art/roomphone.webp
+/dist/
+/local/
+/node_modules/
+/test-results/
+/.env*
+*.log
+.DS_Store
